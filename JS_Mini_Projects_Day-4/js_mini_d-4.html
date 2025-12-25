@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Mini Projects Day-4</title>
+</head>
+
+<body>
+    <!-- Project-1 -->
+    <h4>Mini Project 1 : Multiplication Table Generator</h4>
+
+    <h2>Multiplication Table Generator</h2>
+
+    <div id="output1"></div>
+
+    <script>
+        // User input
+        let num1 = Number(prompt("Enter a number:"));
+
+        let result1 = "";
+
+        // Generate multiplication table
+        for (let i = 1; i <= 10; i++) {
+            let product1 = num1 * i;
+            let line1 = num1 + " x " + i + " = " + product1;
+
+            // Add to output
+            result1 += line1 + "<br>";
+
+            // Console output
+            console.log(line1);
+        }
+
+        // Display output on page
+        document.getElementById("output1").innerHTML = result1;
+    </script>
+    <hr>
+    <!-- Project-2 -->
+    <h4>Mini Project 2 : Sum of Digits of a Number</h4>
+
+    <h2>Sum of Digits of a Number</h2>
+
+    <p id="output">Result:</p>
+
+    <script>
+        // User input
+        let num2 = Number(prompt("Enter a positive number:"));
+
+        let sum2 = 0;
+        let temp2 = num2; // store original number
+
+        // Sum digits using while loop
+        while (temp2 > 0) {
+            let digit2 = temp2 % 10;   // extract last digit
+            sum2 = sum2 + digit2;       // add digit to sum
+            temp2 = Math.floor(temp2 / 10); // remove last digit
+        }
+
+        // Display output on page
+        document.getElementById("output").innerText =
+            "Sum of digits of " + num2 + " is: " + sum2;
+
+        // Console output
+        console.log("Sum of digits of", num2, "is:", sum2);
+    </script>
+
+    <hr>
+
+    <!-- Project-3 -->
+    <h4>Mini Project 3: Multiples of a Number Finder</h4>
+
+    <h2>Multiples of a Number Finder</h2>
+
+    <div id="output3">Result:</div>
+
+    <script>
+        // User input
+        let num3 = Number(prompt("Enter a number to find its multiples (1–100):"));
+
+        let resultText3 = "";
+
+        // Loop from 1 to 100
+        for (let i = 1; i <= 100; i++) {
+            if (i % num3 === 0) {
+                resultText3 += i + " ";
+                console.log(i);
+            }
+        }
+
+        // Display output on page
+        document.getElementById("output3").innerText =
+            "Multiples of " + num3 + " between 1 and 100: " + resultText3;
+    </script>
+
+    <hr>
+
+    <!-- Project-4 -->
+    <h4>Mini Project 4: Pattern Generator</h4>
+
+    <h2>Pattern Generator (Star Pattern)</h2>
+
+    <pre id="output4">Pattern:</pre>
+
+    <script>
+        // User input
+        let rows = Number(prompt("Enter number of rows for the pattern:"));
+
+        let pattern = "";
+
+        // Outer loop for rows
+        for (let i = 1; i <= rows; i++) {
+            // Inner loop for stars
+            for (let j = 1; j <= i; j++) {
+                pattern += "* ";
+            }
+            pattern += "\n"; // new line
+        }
+
+        // Display pattern on page
+        document.getElementById("output4").innerText = pattern;
+
+        // Print pattern in console
+        console.log(pattern);
+    </script>
+
+    <hr>
+
+    <!-- Project-5 -->
+    <h4>Mini Project 5 : ATM Cash Withdrawal System.</h4>
+
+    <h2>ATM Cash Withdrawal System</h2>
+
+    <p id="output5">Transaction Status:</p>
+
+    <script>
+        // Initial balance
+        let balance = 5000;
+        let user_pin = 1234;
+
+        // User input
+        let withdrawAmount = Number(prompt("Enter withdrawal amount:"));
+        let pin = Number(prompt("Enter your pin 4 digit number:"));
+
+        let message5 = "";
+        if (pin === user_pin) {
+
+            if (withdrawAmount <= 0) {
+                message5 = "Invalid withdrawal amount!";
+            } else if (withdrawAmount % 100 !== 0) {
+                message5 = "Withdrawal amount must be in multiples of 100.";
+            } else if (withdrawAmount > balance) {
+                message5 = "Insufficient balance!";
+            } else {
+                balance = balance - withdrawAmount;
+                message5 = "Withdrawal successful! Remaining balance: ₹" + balance;
+            }
+        }
+        else{
+            message5 = "Wrong Pin Number.Access Denied"
+        }
+
+        // Display output on page
+        document.getElementById("output5").innerText =
+            "Transaction Status: " + message5;
+
+        // Console output
+        console.log(message5);
+    </script>
+    <hr>
+
+    <!-- Project-6 -->
+    <h4>Mini Project 6 : Shopping Cart System </h4>
+
+    <h2>Shopping Cart System</h2>
+
+    <pre id="output6">Cart Details:</pre>
+
+    <script>
+        let cart = [];
+        let outputText = "";
+        let choice;
+
+        while (true) {
+            choice = prompt(
+                "Choose an option:\n" +
+                "add - Add item\n" +
+                "remove - Remove item\n" +
+                "view - View cart\n" +
+                "exit - Exit shopping"
+            );
+
+            if (choice === null) break;
+            choice = choice.toLowerCase();
+
+            if (choice === "add") {
+                let itemName = prompt("Enter item name:");
+                let itemPrice = Number(prompt("Enter item price:"));
+
+                cart.push({ name: itemName, price: itemPrice });
+                console.log(itemName + " added to cart.");
+                outputText += itemName + " added (₹" + itemPrice + ")\n";
+
+            } else if (choice === "remove") {
+                let removeItem = prompt("Enter item name to remove:");
+                let found = false;
+
+                for (let i = 0; i < cart.length; i++) {
+                    if (cart[i].name === removeItem) {
+                        cart.splice(i, 1);
+                        found = true;
+                        console.log(removeItem + " removed from cart.");
+                        outputText += removeItem + " removed\n";
+                        break;
+                    }
+                }
+
+                if (!found) {
+                    console.log("Item not found.");
+                    outputText += "Item not found\n";
+                }
+
+            } else if (choice === "view") {
+                let total = 0;
+                outputText += "\nCart Items:\n";
+
+                for (let item of cart) {
+                    outputText += item.name + " - ₹" + item.price + "\n";
+                    total += item.price;
+                }
+
+                outputText += "Total Price: ₹" + total + "\n\n";
+                console.log("Total Price:", total);
+
+            } else if (choice === "exit") {
+                outputText += "Shopping ended.\n";
+                console.log("Shopping ended.");
+                break;
+
+            } else {
+                console.log("Invalid option.");
+                outputText += "Invalid option\n";
+            }
+        }
+
+        // Display output on page
+        document.getElementById("output6").innerText = outputText;
+    </script>
+
+    <hr>
+
+</body>
+
+</html>
